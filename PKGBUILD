@@ -1,8 +1,8 @@
-# Maintainer: Bernhard Landauer <bernhard@manjaro.org>
+# Maintainer: Helmut Stult <helmut@manjaro.org>
 # Author: Dan Johansen <strit@manjaro.org>
 
 pkgname=manjaro-arm-tools
-pkgver=2.4.8
+pkgver=2.5.0
 pkgrel=1
 pkgdesc="Scripts for building Manjaro-ARM packages and images"
 arch=('any')
@@ -17,7 +17,7 @@ depends=('arch-install-scripts'
     'xz'
     'zip')
 source=("$url/-/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-md5sums=('48e81aba02291dffca0a7599b4f847ba')
+sha256sums=('93b43154dd50425595a6612621c17ef26fe50dc51671ffa733190f82f29e169c')
 
 package() {
     install -dm777 $pkgdir/usr/share/$pkgname/lib
