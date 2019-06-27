@@ -1,37 +1,36 @@
-# Maintainer: Philip Müller <philm[at]manjaro[dot]org>
+# Maintainer: Dan Johansen <strit@manjaro.org>
 # Contributor: Helmut Stult <helmut[at]manjaro[dot]org>
 
-_linuxprefix=linux52
-_extramodules=extramodules-5.2-MANJARO
-pkgname=$_linuxprefix-bbswitch
-_pkgname=bbswitch
-pkgver=0.8
-pkgrel=0.7
-pkgdesc="kernel module allowing to switch dedicated graphics card on Optimus laptops"
-arch=('i686' 'x86_64')
-url="http://github.com/Bumblebee-Project/bbswitch"
-license=('GPL')
-depends=("$_linuxprefix")
-makedepends=("$_linuxprefix-headers")
-provides=("$_pkgname=$pkgver")
-groups=("$_linuxprefix-extramodules")
-install=bbswitch.install
-source=("$pkgname-$pkgver.tar.gz::https://github.com/Bumblebee-Project/bbswitch/archive/v${pkgver}.tar.gz")
-sha256sums=('76cabd3f734fb4fe6ebfe3ec9814138d0d6f47d47238521ecbd6a986b60d1477')
-
-build() {
-  _kernver="$(cat /usr/lib/modules/${_extramodules}/version)"
-
-  cd ${srcdir}/${_pkgname}-${pkgver}
-  # KDIR is necessary even when cleaning
-  #make KDIR=/usr/lib/modules/-${_kernver} clean
-  make KDIR=/usr/lib/modules/${_kernver}/build
-}
+pkgname=manjaro-arm-tools
+pkgver=2.6.2
+pkgrel=1
+pkgdesc="Scripts for building Manjaro-ARM packages and images"
+arch=('any')
+url="https://gitlab.manjaro.org/manjaro-arm/applications/$pkgname"
+license=('GPL3')
+backup=('etc/manjaro-arm-tools/manjaro-arm-tools.conf')
+depends=('arch-install-scripts'
+    'git'
+    'gptfdisk'
+    'manjaro-arm-qemu-static'
+    'parted'
+    'xz'
+    'zip')
+source=("$url/-/archive/$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('8c6bd56d4561ac298e00422b149a470683936983cfe4b1938d3c6442b7aadbbb')
 
 package() {
-  cd ${srcdir}/${_pkgname}-${pkgver}
-  install -D -m644 bbswitch.ko $pkgdir/usr/lib/modules/${_extramodules}/bbswitch.ko
-  # gzip -9 modules
-  find "$pkgdir" -name '*.ko' -exec gzip -9 {} \;
-  sed -i -e "s/EXTRAMODULES=.*/EXTRAMODULES=${_extramodules}/g" $startdir/*.install
+    install -dm777 $pkgdir/usr/share/$pkgname/lib
+    install -dm777 $pkgdir/usr/share/$pkgname/profiles
+    install -d $pkgdir/usr/bin
+    install -d $pkgdir/etc/manjaro-arm-tools/
+    install -dm777 $pkgdir/var/lib/$pkgname/pkg
+    install -dm777 $pkgdir/var/lib/$pkgname/img
+    install -dm777 $pkgdir/var/lib/$pkgname/tmp
+    install -dm777 $pkgdir/var/cache/$pkgname/pkg
+    install -dm777 $pkgdir/var/cache/$pkgname/pkg/pkg-cache
+    install -dm777 $pkgdir/var/cache/$pkgname/img
+	install -Dm755 $srcdir/$pkgname-${pkgver}/lib/* $pkgdir/usr/share/$pkgname/lib/
+	install -Dm755 $srcdir/$pkgname-${pkgver}/bin/* $pkgdir/usr/bin/
+	install -Dm755 $srcdir/$pkgname-${pkgver}/lib/manjaro-arm-tools.conf $pkgdir/etc/manjaro-arm-tools/
 }
