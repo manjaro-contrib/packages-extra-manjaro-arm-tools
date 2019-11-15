@@ -2,7 +2,7 @@
 # Contributor: Helmut Stult <helmut[at]manjaro[dot]org>
 
 pkgname=manjaro-arm-tools
-pkgver=2.7.0
+pkgver=2.7.1
 pkgrel=1
 pkgdesc="Scripts for building Manjaro-ARM packages and images"
 arch=('any')
@@ -17,7 +17,7 @@ depends=('arch-install-scripts'
     'xz'
     'zip')
 source=("$url/-/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('f8b08ce7bd84d11e22d5ad0d45018a8358dccbfa94c2b723e48c6b69c97cb9c9')
+sha256sums=('a6a109dc08130464c0ab78aa24c942ace447f802bf4f54b61fb39b8113f7f5ab')
 
 package() {
     install -dm777 $pkgdir/usr/share/$pkgname/lib
