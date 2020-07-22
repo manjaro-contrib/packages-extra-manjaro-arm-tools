@@ -10,6 +10,7 @@ url="https://gitlab.manjaro.org/manjaro-arm/applications/$pkgname"
 license=('GPL3')
 backup=('etc/manjaro-arm-tools/manjaro-arm-tools.conf')
 depends=('arch-install-scripts'
+    'gawk'
     'git'
     'gptfdisk'
     'manjaro-arm-qemu-static'
