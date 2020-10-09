@@ -17,6 +17,7 @@ depends=('arch-install-scripts'
     'parted'
     'xz'
     'zip')
+optdepends=('bmap-tools: create bmap files')
 source=("$url/-/archive/$pkgver/$pkgname-$pkgver.tar.gz")
 sha256sums=('5d334160e9e275502f4c40ac00d0e7b3bf4885d611ebcbf7662d3ce105a7ae3c')
 
@@ -31,7 +32,7 @@ package() {
     install -dm777 $pkgdir/var/cache/$pkgname/pkg
     install -dm777 $pkgdir/var/cache/$pkgname/pkg/pkg-cache
     install -dm777 $pkgdir/var/cache/$pkgname/img
-	install -Dm755 $srcdir/$pkgname-${pkgver}/lib/* $pkgdir/usr/share/$pkgname/lib/
-	install -Dm755 $srcdir/$pkgname-${pkgver}/bin/* $pkgdir/usr/bin/
-	install -Dm755 $srcdir/$pkgname-${pkgver}/lib/manjaro-arm-tools.conf $pkgdir/etc/manjaro-arm-tools/
+    install -Dm755 $srcdir/$pkgname-${pkgver}/lib/* $pkgdir/usr/share/$pkgname/lib/
+    install -Dm755 $srcdir/$pkgname-${pkgver}/bin/* $pkgdir/usr/bin/
+    install -Dm755 $srcdir/$pkgname-${pkgver}/lib/manjaro-arm-tools.conf $pkgdir/etc/manjaro-arm-tools/
 }
