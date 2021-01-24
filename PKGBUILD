@@ -1,8 +1,8 @@
 # Maintainer: Helmut Stult <helmut[at]manjaro[dot]org>
-# Maintainer: Bernahrd Landauer <bernhard[at]manjaro[dot]org>
+# Maintainer: Bernhard Landauer <bernhard[at]manjaro[dot]org>
 
 pkgname=manjaro-arm-tools
-pkgver=2.9.3
+pkgver=2.9.4
 pkgrel=1
 pkgdesc="Scripts for building Manjaro-ARM packages and images"
 arch=('any')
@@ -10,16 +10,16 @@ url="https://gitlab.manjaro.org/manjaro-arm/applications/$pkgname"
 license=('GPL3')
 backup=('etc/manjaro-arm-tools/manjaro-arm-tools.conf')
 depends=('arch-install-scripts'
-    'gawk'
-    'git'
-    'gptfdisk'
-    'manjaro-arm-qemu-static'
-    'parted'
-    'xz'
-    'zip')
+         'gawk'
+         'git'
+         'gptfdisk'
+         'manjaro-arm-qemu-static'
+         'parted'
+         'xz'
+         'zip')
 optdepends=('bmap-tools: create bmap files')
 source=("$url/-/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('4b6357b02f3362f7530e7ea4568f7cbfd3ba4cef0c701d677474c279367e07ac')
+sha256sums=('9b33e8a61b0621d7f47b39b5bb16ed81fc220aca5932700768b48bb689ab8ad1')
 
 package() {
     install -dm777 $pkgdir/usr/share/$pkgname/lib
