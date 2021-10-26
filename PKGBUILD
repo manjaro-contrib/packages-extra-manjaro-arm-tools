@@ -1,5 +1,5 @@
-# Maintainer: Helmut Stult <helmut[at]manjaro[dot]org>
 # Maintainer: Bernhard Landauer <bernhard[at]manjaro[dot]org>
+# Contributor: Helmut Stult
 
 pkgname=manjaro-arm-tools
 pkgver=2.10.4
