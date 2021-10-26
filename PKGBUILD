@@ -2,7 +2,7 @@
 # Maintainer: Bernhard Landauer <bernhard[at]manjaro[dot]org>
 
 pkgname=manjaro-arm-tools
-pkgver=2.10.2
+pkgver=2.10.4
 pkgrel=1
 pkgdesc="Scripts for building Manjaro-ARM packages and images"
 arch=('any')
@@ -19,7 +19,7 @@ depends=('arch-install-scripts'
          'zip')
 optdepends=('bmap-tools: create bmap files')
 source=("$url/-/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('cab1ee16bb5578bffb88904f5f577cfa557f05884076a15ffe4973f7f90b5e29')
+sha256sums=('58dcfc7d56fe84e814e6d8bbb7c3f1b29fc8aedcc42ffb2329b8b33f47549205')
 
 package() {
     install -dm777 $pkgdir/usr/share/$pkgname/lib
