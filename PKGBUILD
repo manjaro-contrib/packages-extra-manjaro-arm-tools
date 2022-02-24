@@ -3,7 +3,7 @@
 
 pkgname=manjaro-arm-tools
 pkgver=2.10.7
-pkgrel=1
+pkgrel=2
 pkgdesc="Scripts for building Manjaro-ARM packages and images"
 arch=('any')
 url="https://gitlab.manjaro.org/manjaro-arm/applications/manjaro-arm-tools"
@@ -23,9 +23,10 @@ sha256sums=('d5271831e6ac75d4e7e811a62b5f64a868ab5fa509549ca239ac9d77df89db05')
 
 package() {
     cd "$pkgname-$pkgver"
+    install -dm777 "$pkgdir/usr/share/$pkgname/lib"
     install -dm777 "$pkgdir/usr/share/$pkgname/profiles"
     install -dm777 "$pkgdir/var/lib/$pkgname"/{img,pkg,tmp}
-    install -dm777 "$pkgdir/var/cache/$pkgname"/{img,pkg/pkgcache}
+    install -dm777 "$pkgdir/var/cache/$pkgname"/{img,pkg,pkg/pkgcache}
     install -Dm755 lib/* -t "$pkgdir/usr/share/$pkgname/lib/"
     install -Dm755 bin/* -t "$pkgdir/usr/bin/"
     install -Dm644 "lib/$pkgname.conf" -t "$pkgdir/etc/$pkgname/"
