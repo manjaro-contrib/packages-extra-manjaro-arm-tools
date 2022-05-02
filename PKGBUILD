@@ -2,8 +2,8 @@
 # Contributor: Helmut Stult
 
 pkgname=manjaro-arm-tools
-pkgver=2.10.7
-pkgrel=2
+pkgver=2.10.8
+pkgrel=1
 pkgdesc="Scripts for building Manjaro-ARM packages and images"
 arch=('any')
 url="https://gitlab.manjaro.org/manjaro-arm/applications/manjaro-arm-tools"
@@ -19,7 +19,7 @@ depends=('arch-install-scripts'
          'zip')
 optdepends=('bmap-tools: create bmap files')
 source=("$url/-/archive/$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('d5271831e6ac75d4e7e811a62b5f64a868ab5fa509549ca239ac9d77df89db05')
+sha256sums=('9499aea2a2d39838d4bc9ffe175450ad2c9ef85dad0cd3e533e584c41fdeded5')
 
 package() {
     cd "$pkgname-$pkgver"
